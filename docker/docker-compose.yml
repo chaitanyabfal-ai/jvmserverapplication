@@ -1,0 +1,48 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: middleware-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpass"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  tomcat:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: middleware-tomcat
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/middleware_demo?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: middleware_user
+      DB_PASSWORD: middleware_pass
+      LOG_DIR: /var/log/middleware-app
+    volumes:
+      - app-logs:/var/log/middleware-app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: middleware-nginx
+    volumes:
+      - ../config/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - tomcat
+    ports:
+      - "80:80"
+
+volumes:
+  mysql-data:
+  app-logs:
