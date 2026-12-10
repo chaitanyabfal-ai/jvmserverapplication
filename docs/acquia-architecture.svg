@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 930" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444"/>
+    </marker>
+    <style>
+      .title { font-size: 26px; font-weight: 700; fill: #1a1a2e; }
+      .subtitle { font-size: 13px; fill: #555; }
+      .box { stroke-width: 2; rx: 10; }
+      .bl { font-size: 14.5px; font-weight: 700; }
+      .bs { font-size: 11.5px; fill: #333; }
+      .el { font-size: 11.5px; fill: #444; font-weight: 600; }
+      .tier { font-size: 12px; font-weight: 700; fill: #666; letter-spacing: 1px; }
+      .note { font-size: 12px; fill: #333; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="930" fill="#f7f8fa"/>
+  <text x="30" y="40" class="title">Acquia Cloud Platform — Architecture &amp; Performance Layers</text>
+  <text x="30" y="62" class="subtitle">Drupal request path on Kubernetes-based managed hosting: CDN → edge security → load balancer → Varnish → PHP/Drupal pods → object cache → MySQL, plus platform tooling, backups, monitoring and 24/7 support</text>
+
+  <!-- ===== Left edge column ===== -->
+  <text x="30" y="105" class="tier">EDGE / INTERNET</text>
+  <rect x="30" y="120" width="160" height="60" class="box" fill="#eceff1" stroke="#607d8b"/>
+  <text x="110" y="146" text-anchor="middle" class="bl">Visitor</text>
+  <text x="110" y="164" text-anchor="middle" class="bs">browser / API client</text>
+
+  <rect x="30" y="230" width="160" height="70" class="box" fill="#e6f4ea" stroke="#009639"/>
+  <text x="110" y="256" text-anchor="middle" class="bl">CDN</text>
+  <text x="110" y="274" text-anchor="middle" class="bs">edge PoPs near audience;</text>
+  <text x="110" y="290" text-anchor="middle" class="bs">static assets + cacheable pages</text>
+
+  <rect x="30" y="350" width="160" height="95" class="box" fill="#fdecea" stroke="#c0392b"/>
+  <text x="110" y="374" text-anchor="middle" class="bl">Edge security</text>
+  <text x="110" y="392" text-anchor="middle" class="bs">DDoS protection (absorbs</text>
+  <text x="110" y="408" text-anchor="middle" class="bs">volumetric attacks at edge)</text>
+  <text x="110" y="424" text-anchor="middle" class="bs">+ WAF / rate limiting</text>
+
+  <line x1="110" y1="180" x2="110" y2="226" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="122" y="208" class="el">cache hit = done</text>
+  <line x1="110" y1="300" x2="110" y2="346" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="122" y="328" class="el">cache miss</text>
+  <line x1="190" y1="397" x2="300" y2="215" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="196" y="330" class="el">HTTPS (TLS terminated at LB)</text>
+
+  <!-- ===== Platform boundary ===== -->
+  <rect x="230" y="110" width="660" height="570" fill="#f4f7ff" stroke="#3f51b5" stroke-width="2" stroke-dasharray="8 5" rx="12"/>
+  <text x="560" y="134" text-anchor="middle" class="tier" fill="#3f51b5">ACQUIA CLOUD PLATFORM — Kubernetes-based, multi-region data centers, autoscaled web/DB tiers</text>
+
+  <rect x="280" y="150" width="240" height="60" class="box" fill="#ffffff" stroke="#3f51b5"/>
+  <text x="400" y="175" text-anchor="middle" class="bl">Load balancer</text>
+  <text x="400" y="193" text-anchor="middle" class="bs">TLS termination here; round-robin to web pods</text>
+
+  <rect x="580" y="150" width="280" height="60" class="box" fill="#fff3e0" stroke="#e65100"/>
+  <text x="720" y="175" text-anchor="middle" class="bl">Varnish — full-page cache</text>
+  <text x="720" y="193" text-anchor="middle" class="bs">serves anonymous pages without touching PHP</text>
+
+  <line x1="520" y1="180" x2="576" y2="180" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="280" y="280" width="580" height="110" class="box" fill="#ffffff" stroke="#3f51b5"/>
+  <text x="570" y="308" text-anchor="middle" class="bl">Kubernetes web pods (autoscaled) — Apache / Nginx + managed PHP 8.x</text>
+  <text x="570" y="328" text-anchor="middle" class="bs">Drupal runtime · OPcache + memory limits tuned by platform · version upgrades managed</text>
+  <text x="570" y="346" text-anchor="middle" class="bs">pods scheduled/rescheduled across clusters — spikes absorbed by adding web-tier pods</text>
+  <text x="570" y="368" text-anchor="middle" class="bs" style="font-size:11px; fill:#777">logged-in users bypass Varnish and hit PHP directly</text>
+
+  <line x1="720" y1="210" x2="570" y2="276" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="668" y="252" class="el">miss →</text>
+
+  <rect x="280" y="430" width="270" height="65" class="box" fill="#f3e8fd" stroke="#7b1fa2"/>
+  <text x="415" y="455" text-anchor="middle" class="bl">Memcached / Redis</text>
+  <text x="415" y="473" text-anchor="middle" class="bs">object cache — Drupal cache bins,</text>
+  <text x="415" y="489" text-anchor="middle" class="bs">sub-ms lookups avoid DB round-trips</text>
+
+  <rect x="590" y="430" width="270" height="65" class="box" fill="#e8f0fe" stroke="#1a73e8"/>
+  <text x="725" y="455" text-anchor="middle" class="bl">Shared storage (files dir)</text>
+  <text x="725" y="473" text-anchor="middle" class="bs">consistent across all pods, but slower</text>
+  <text x="725" y="489" text-anchor="middle" class="bs">than local disk → serve assets via CDN</text>
+
+  <line x1="480" y1="390" x2="415" y2="426" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="640" y1="390" x2="725" y2="426" stroke="#444" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+
+  <rect x="280" y="540" width="580" height="70" class="box" fill="#e3f2f5" stroke="#00758f"/>
+  <text x="570" y="566" text-anchor="middle" class="bl">MySQL (managed) — InnoDB buffer pool tuned by platform</text>
+  <text x="570" y="586" text-anchor="middle" class="bs">query quality, indexes, bloated cache tables are application-owned — slow queries show up here</text>
+
+  <line x1="415" y1="495" x2="500" y2="536" stroke="#444" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="418" y="522" class="el">cache miss</text>
+  <line x1="570" y1="390" x2="570" y2="536" stroke="#444" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+
+  <text x="280" y="650" class="note">Diagnosis order: geographic (distance/region) → temporal (spike/autoscaling) → architectural (request path); compare response times from inside vs outside the environment.</text>
+
+  <!-- ===== Right column: platform services ===== -->
+  <text x="930" y="105" class="tier">PLATFORM SERVICES</text>
+
+  <rect x="930" y="120" width="320" height="105" class="box" fill="#ffffff" stroke="#00695c"/>
+  <text x="1090" y="143" text-anchor="middle" class="bl">CI/CD &amp; deployment tooling</text>
+  <text x="1090" y="161" text-anchor="middle" class="bs">git push → branch mapped to environment → deploy (≤ 1h ceiling)</text>
+  <text x="1090" y="177" text-anchor="middle" class="bs">Code Studio (GitLab CI/CD) + Cloud IDEs keep build out of deploy path</text>
+  <text x="1090" y="193" text-anchor="middle" class="bs">Cloud Hooks &amp; cron: ≤ 3h, 2000 MB → killed, exit 137 — keep heavy work out</text>
+  <text x="1090" y="209" text-anchor="middle" class="bs">logs to /shared/logs (hostnames not stable in K8s)</text>
+
+  <rect x="930" y="240" width="320" height="55" class="box" fill="#ffffff" stroke="#00695c"/>
+  <text x="1090" y="264" text-anchor="middle" class="bl">Environments: dev / stage / prod</text>
+  <text x="1090" y="282" text-anchor="middle" class="bs">each branch maps to one environment</text>
+
+  <rect x="930" y="310" width="320" height="75" class="box" fill="#ffffff" stroke="#00695c"/>
+  <text x="1090" y="334" text-anchor="middle" class="bl">Backups (automated, daily)</text>
+  <text x="1090" y="352" text-anchor="middle" class="bs">database + files directory, retention policies,</text>
+  <text x="1090" y="368" text-anchor="middle" class="bs">on-demand before risky ops; backup window = nightly I/O</text>
+
+  <rect x="930" y="400" width="320" height="105" class="box" fill="#ede7f6" stroke="#5e35b1"/>
+  <text x="1090" y="423" text-anchor="middle" class="bl">Monitoring &amp; 24/7 support</text>
+  <text x="1090" y="441" text-anchor="middle" class="bs">Server Health / Platform Health views: LB, web, DB, cache metrics</text>
+  <text x="1090" y="457" text-anchor="middle" class="bs">APM: New Relic integration; logs via Sumo Logic / CloudWatch / Grafana</text>
+  <text x="1090" y="473" text-anchor="middle" class="bs">follow-the-sun global teams; status channels during platform events</text>
+  <text x="1090" y="489" text-anchor="middle" class="bs">platform monitoring + customer synthetic checks = real uptime</text>
+
+  <rect x="930" y="520" width="320" height="85" class="box" fill="#fdecea" stroke="#c0392b"/>
+  <text x="1090" y="544" text-anchor="middle" class="bl">Security &amp; compliance (platform-owned)</text>
+  <text x="1090" y="562" text-anchor="middle" class="bs">OS patching, infrastructure firewalls, TLS at LB, edge DDoS</text>
+  <text x="1090" y="578" text-anchor="middle" class="bs">SOC 2; FedRAMP for government customers (data residency</text>
+  <text x="1090" y="594" text-anchor="middle" class="bs">constrains region/service choices → affects latency)</text>
+
+  <line x1="890" y1="330" x2="926" y2="172" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="880" y="240" class="el" transform="rotate(-63 880 240)">git push / deploys</text>
+  <line x1="890" y1="560" x2="926" y2="452" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="900" y="520" class="el" transform="rotate(-24 900 520)">telemetry / logs</text>
+
+  <!-- ===== Bottom band: request ladder + documented numbers ===== -->
+  <rect x="30" y="710" width="820" height="190" fill="#ffffff" stroke="#bbb" rx="10"/>
+  <text x="50" y="738" class="bl" style="font-size:15px">The request ladder — each rung down is slower and more expensive</text>
+  <text x="50" y="762" class="note">CDN (edge, ms) → Varnish (full page, no PHP) → Drupal internal page cache (Memcached, sub-ms) → PHP execution → MySQL</text>
+  <text x="50" y="784" class="note">Performance work = make cheap layers answer more. Classic bug: cache-bypass — a session cookie set for anonymous users</text>
+  <text x="50" y="802" class="note">poisons Varnish for everyone; fix cookies / Cache-Control headers, then verify Varnish hit rate and memcache hit ratio / evictions.</text>
+  <text x="50" y="830" class="note" style="font-weight:700">Troubleshoot outside-in: CDN → Varnish hit/miss headers → Drupal cache → profile PHP → MySQL slow query log.</text>
+  <text x="50" y="852" class="note">APM (New Relic) splits the request timeline into exactly these segments: Varnish / PHP time / MySQL time / cache misses.</text>
+  <text x="50" y="880" class="note" style="fill:#777">Shared responsibility: platform owns infrastructure, tuned stack, security, backups, monitoring; customer owns code, queries, cache configuration, hook/cron discipline.</text>
+
+  <rect x="880" y="710" width="370" height="190" fill="#fff8e1" stroke="#f9a825" rx="10"/>
+  <text x="900" y="738" class="bl" style="font-size:15px">Documented platform numbers</text>
+  <text x="900" y="762" class="note">• code deploys: ceiling ~1 hour</text>
+  <text x="900" y="784" class="note">• Cloud Hooks &amp; cron: max 3 hours</text>
+  <text x="900" y="806" class="note">• Cloud Hook memory: 2000 MB → OOM kill,</text>
+  <text x="900" y="824" class="note">  log shows "Killed" / exit status 137</text>
+  <text x="900" y="846" class="note">• backups: automated daily DB + files, retention</text>
+  <text x="900" y="868" class="note">• known issue: VIEWs with hardcoded DB name</text>
+  <text x="900" y="886" class="note">  block database copy / import</text>
+</svg>
