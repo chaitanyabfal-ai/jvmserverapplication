@@ -10,7 +10,7 @@ config/tomcat/       server.xml, tomcat-users.xml, setenv.sh (G1GC + GC log + he
 config/nginx/        reverse proxy with keepalive upstream
 config/monitoring/   alerting thresholds, Splunk queries, Grafana panels
 scripts/             health-check, jvm-monitoring, thread/heap dump, GC log analysis
-docs/                PDF-ready technical guides
+docs/                PDF-ready technical guides + ARCHITECTURE.md / architecture-diagram.svg (visual diagrams)
 runbook/RUNBOOK.md   operations runbook
 docker/              Dockerfile + docker-compose (Tomcat + MySQL + Nginx)
 ```

@@ -24,6 +24,8 @@ Production-style reference project for an **Application & Middleware Specialist 
 Client -> Nginx (:80) -> Tomcat (:8080, Spring MVC REST) -> HikariCP -> MySQL (:3306)
 ```
 
+Visual diagrams: [ARCHITECTURE.md](ARCHITECTURE.md) (Mermaid) and [architecture-diagram.svg](architecture-diagram.svg) (static SVG).
+
 Observability endpoints expose JVM / pool / thread stats. GC log + app logs go to `/var/log/middleware-app` for Splunk/ELK/Grafana ingestion.
 
 ## 3. Module map
